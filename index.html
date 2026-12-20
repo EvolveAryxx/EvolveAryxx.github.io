@@ -1,1 +1,322 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spire Slam - Project Evolve Aryx</title></head><body style="font-family:sans-serif;text-align:center;padding:60px 20px;background:#101425;color:#fff"><h1>Spire Slam</h1><p>A one-tap stacking game by Project Evolve Aryx.</p><p>Contact: project.evolvearyx@gmail.com</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Evolve Aryx | Makers of Spire Slam</title>
+<meta name="description" content="Project Evolve Aryx is an independent studio making one-thumb mobile games. Play a round of Spire Slam right on the page.">
+<meta name="theme-color" content="#6EC3F4">
+<link rel="icon" href="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/61/cb/ce/61cbce25-91a1-f9b8-ef34-9f89f937f1d9/Placeholder.mill/200x200Icon.ApSiOS01-75.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unbounded@5/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/700.css">
+
+<!-- =====================================================================
+     YOUR LINKS: paste them between the quotes, then save.
+     A button with an empty link stays hidden, so nothing looks broken.
+     ===================================================================== -->
+<script>
+const LINKS = {
+  appStore:   "https://apps.apple.com/us/app/spire-slam/id6846744321",
+  googlePlay: "",   // e.g. "https://play.google.com/store/apps/details?id=your.package"
+  privacy:    "https://claude.ai/artifact/1AdYDfhRneVhm2ruU9RTfL"
+};
+</script>
+
+<style>
+:root{
+  --sky:#6EC3F4; --haze:#B5E3F8; --honey:#FFD23F; --peach:#FF9B5E;
+  --pink:#FF5FA2; --violet:#5B2A9D; --dusk:#2B1B5A; --space:#0B0A24;
+  --ink:#1C1440; --paper:#FFF8EC;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-weight:500;font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--space);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--honey);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+
+/* ---------- top bar ---------- */
+.bar{position:absolute;inset:0 0 auto 0;z-index:5;padding:1.25rem 0}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.mark{font-family:var(--display);font-weight:900;font-size:.95rem;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.mark i{width:22px;height:22px;display:grid;gap:2px}
+.mark i b{display:block;height:6px;border-radius:2px;background:var(--ink)}
+.mark i b:nth-child(1){width:60%;margin-left:30%;background:var(--pink)}
+.mark i b:nth-child(2){width:80%;margin-left:5%}
+.mark i b:nth-child(3){width:100%}
+.bar nav{display:flex;gap:1.5rem;font-weight:700;font-size:.95rem}
+.bar nav a{text-decoration:none;padding:.25rem 0;border-bottom:2px solid transparent}
+.bar nav a:hover{border-color:currentColor}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(#6EC3F4,#B5E3F8);padding:7.5rem 0 5rem;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.cloud{position:absolute;background:#fff;opacity:.55;border-radius:99px;height:38px}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:46%;height:150%;left:14%;bottom:30%}
+.cloud::after{width:34%;height:110%;right:16%;bottom:35%}
+
+.stack{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(1.45rem,4.4vw,3.4rem);line-height:1;letter-spacing:-.03em}
+.stack span{display:block;width:max-content;max-width:100%;padding:.42em .5em .46em;border-radius:.14em;box-shadow:0 .16em 0 rgba(28,20,64,.28)}
+.stack span:nth-child(1){background:var(--honey);margin-left:9%}
+.stack span:nth-child(2){background:var(--pink);color:#fff;margin-left:0}
+.stack span:nth-child(3){background:var(--violet);color:#fff;margin-left:4%}
+.lede{max-width:34rem;margin:2rem 0 1.75rem;font-size:1.15rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:700;font-size:.9rem;text-decoration:none;background:var(--ink);color:#fff;padding:1rem 1.4rem;border-radius:12px;box-shadow:0 5px 0 rgba(28,20,64,.3);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 rgba(28,20,64,.3)}
+.btn:active{transform:translateY(5px);box-shadow:none}
+
+/* ---------- playable tower ---------- */
+.play{justify-self:center;width:min(320px,100%)}
+.device{position:relative;border:8px solid #fff;border-radius:38px;overflow:hidden;background:#000;box-shadow:0 24px 50px rgba(28,20,64,.3);aspect-ratio:300/480;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.device canvas{width:100%;height:100%;display:block}
+.hud{position:absolute;inset:14px 0 auto 0;text-align:center;font-family:var(--display);font-weight:900;font-size:2.4rem;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25);pointer-events:none}
+.msg{position:absolute;inset:auto 0 22px 0;text-align:center;font-weight:700;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.45);pointer-events:none;padding:0 1rem}
+.msg strong{display:block;font-family:var(--display);font-size:1.05rem;margin-bottom:.15rem}
+.best{margin:.9rem 0 0;text-align:center;font-weight:700;font-size:.95rem}
+
+/* ---------- the game ---------- */
+.game{background:linear-gradient(#B5E3F8 0,#FFD9A0 28%,#FF9B5E 70%,#F2698C 100%);padding:5rem 0 6rem}
+.game-head{display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem}
+.game-head img{width:112px;height:112px;border-radius:25px;box-shadow:0 10px 24px rgba(28,20,64,.3)}
+h2{font-family:var(--display);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin:0;font-size:clamp(2rem,5vw,3.4rem)}
+.tag{margin:.4rem 0 0;font-weight:700;font-size:1.15rem}
+.game-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:start}
+.game-copy p{margin:0 0 1.25rem;max-width:30rem}
+.facts{margin:1.75rem 0;padding:0;display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.25rem;font-size:1rem}
+.facts dt{font-weight:700}
+.facts dd{margin:0}
+.stores{display:flex;flex-wrap:wrap;gap:.8rem}
+.nolink{font-weight:700;margin:0}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
+.shots img{height:auto;border-radius:18px;box-shadow:0 10px 22px rgba(28,20,64,.28);width:100%}
+.shots img:nth-child(odd){transform:translateY(1.4rem)}
+
+/* ---------- studio ---------- */
+.studio{background:linear-gradient(#F2698C 0,#8E3A9A 30%,#2B1B5A 100%);color:#fff;padding:9rem 0 6rem}
+.studio .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.studio p{margin:0 0 1.1rem;max-width:32rem;color:#F1E9FF}
+.rules{list-style:none;margin:0;padding:0;font-family:var(--display);font-weight:700;font-size:clamp(1rem,2vw,1.3rem);line-height:1.2}
+.rules li{width:max-content;max-width:100%;padding:.75em 1em;border-radius:8px;margin-bottom:6px;color:var(--ink)}
+.rules li:nth-child(1){background:var(--honey);margin-left:12%}
+.rules li:nth-child(2){background:#7FE3D4;margin-left:2%}
+.rules li:nth-child(3){background:var(--pink);color:#fff;margin-left:8%}
+
+/* ---------- contact ---------- */
+.contact{background:
+  radial-gradient(1.5px 1.5px at 12% 30%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 28% 72%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 44% 18%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 61% 58%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 77% 26%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 90% 80%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 6% 86%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 70% 90%,#fff 50%,transparent 51%),
+  linear-gradient(#2B1B5A,#0B0A24 55%);
+  color:#fff;padding:6rem 0 2.5rem}
+.contact p{max-width:30rem;color:#D9D2F5;margin:1rem 0 2rem}
+.mail{font-family:var(--display);font-weight:700;font-size:clamp(.95rem,3.3vw,2rem);letter-spacing:-.02em;color:var(--honey);text-decoration-thickness:3px;text-underline-offset:.25em;overflow-wrap:anywhere}
+.mail:hover{color:#fff}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;font-size:.92rem;color:#B9B1DA}
+
+[hidden]{display:none!important}
+
+@media (max-width:860px){
+  .hero{padding-top:6rem}
+  .hero .wrap,.game-grid,.studio .wrap{grid-template-columns:1fr}
+  .bar nav{gap:1rem;font-size:.88rem}
+  .mark span{display:none}
+  .shots{grid-template-columns:repeat(2,1fr)}
+  .studio{padding-top:6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Project Evolve Aryx, back to top"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Project Evolve Aryx</span></a>
+    <nav aria-label="Sections">
+      <a href="#spire-slam">Spire Slam</a>
+      <a href="#studio">Studio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="cloud" style="width:150px;top:16%;left:-30px" aria-hidden="true"></div>
+  <div class="cloud" style="width:110px;top:64%;left:46%" aria-hidden="true"></div>
+  <div class="cloud" style="width:190px;top:9%;right:6%" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1 class="stack"><span>Small games.</span><span>One thumb.</span><span>Big climbs.</span></h1>
+      <p class="lede">Project Evolve Aryx is an independent studio making mobile games you can learn in a second. Our first is Spire Slam, and you can play a round right here.</p>
+      <a class="btn" href="#spire-slam">See Spire Slam</a>
+    </div>
+    <div class="play">
+      <div class="device" id="device" role="button" tabindex="0" aria-label="Play a round of the stacking demo. Press Space or tap to drop a block.">
+        <canvas id="cv" width="600" height="960"></canvas>
+        <div class="hud" id="hud" aria-hidden="true">0</div>
+        <div class="msg" id="msg" aria-live="polite"><strong>Tap to drop</strong>Land each block on the tower.</div>
+      </div>
+      <p class="best" id="best">A quick web demo. The real game goes much higher.</p>
+    </div>
+  </div>
+</section>
+
+<section class="game" id="spire-slam">
+  <div class="wrap">
+    <div class="game-head">
+      <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/61/cb/ce/61cbce25-91a1-f9b8-ef34-9f89f937f1d9/Placeholder.mill/200x200Icon.ApSiOS01-75.webp" alt="Spire Slam app icon" width="112" height="112">
+      <div>
+        <h2>Spire Slam</h2>
+        <p class="tag">Tap to stack. Touch the sky.</p>
+      </div>
+    </div>
+    <div class="game-grid">
+      <div class="game-copy">
+        <p>One tap, perfect timing, and one miss ends it all. Chain perfect drops to build from blue sky into the sunset and on to outer space.</p>
+        <p>It gets weird up there: UFOs, eclipses and earthquakes all try to shake your tower. Come back each day for new rewards.</p>
+        <dl class="facts">
+          <dt>Price</dt><dd>Free, with occasional ads</dd>
+          <dt>Plays on</dt><dd>iPhone, iOS 16 or later</dd>
+          <dt>Size</dt><dd>11.2 MB</dd>
+          <dt>Age rating</dt><dd>4+</dd>
+        </dl>
+        <div class="stores">
+          <a class="btn" id="l-ios" hidden target="_blank" rel="noopener">Download on the App Store</a>
+          <a class="btn" id="l-gp" hidden target="_blank" rel="noopener">Get it on Google Play</a>
+          <p class="nolink" id="l-none">Search “Spire Slam” on the App Store.</p>
+        </div>
+      </div>
+      <div class="shots">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/80/4b/74/804b741b-1874-aaa9-0173-931a921df500/SpireSlam_iPhone_6.3_02.png/400x0w.webp" alt="Spire Slam screenshot: a pink tower at a score of 8, captioned One miss ends it all" loading="lazy" onerror="this.remove()" width="400" height="869">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/00/7e/f3/007ef3e2-c389-c349-903f-af6c34481907/SpireSlam_iPhone_6.3_03.png/400x0w.webp" alt="Spire Slam screenshot: a streak of 20 perfect drops at sunset" loading="lazy" onerror="this.remove()" width="400" height="869">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/93/1b/25/931b25d5-df55-98ef-2f44-23a8b70296a7/SpireSlam_iPhone_6.3_04.png/400x0w.webp" alt="Spire Slam screenshot: a UFO and an eclipse above the tower at a score of 35" loading="lazy" onerror="this.remove()" width="400" height="869">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b6/66/a0/b666a0f6-5546-d2f7-2aa0-6fc0f4939c02/SpireSlam_iPhone_6.3_05.png/400x0w.webp" alt="Spire Slam screenshot: the tower in outer space at a score of 53" loading="lazy" onerror="this.remove()" width="400" height="869">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="studio" id="studio">
+  <div class="wrap">
+    <div>
+      <h2>The studio</h2>
+      <p style="margin-top:1.5rem">Project Evolve Aryx is the games label of Ahmed Albalawi. It is small on purpose: every game starts with one idea that feels good under your thumb, and nothing gets added unless it makes that idea better.</p>
+      <p>Spire Slam is the first release. More games are on the way.</p>
+    </div>
+    <ul class="rules" aria-label="How we make games">
+      <li>Learn it in one second</li>
+      <li>Play it in one minute</li>
+      <li>Beat your best tomorrow</li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Say hello</h2>
+    <p>Found a bug, need help with Spire Slam, or have an idea? Email us and a real person will read it.</p>
+    <a class="mail" href="mailto:project.evolvearyx@gmail.com">project.evolvearyx@gmail.com</a>
+    <footer>
+      <span>© 2026 Ahmed Albalawi. Project Evolve Aryx.</span>
+      <a id="l-priv" hidden target="_blank" rel="noopener">Privacy policy</a>
+    </footer>
+  </div>
+</section>
+</main>
+
+<script>
+/* ---- store and privacy links ---- */
+(function(){
+  var any=false;
+  [["l-ios",LINKS.appStore],["l-gp",LINKS.googlePlay]].forEach(function(p){
+    if(p[1]){var a=document.getElementById(p[0]);a.href=p[1];a.hidden=false;any=true;}
+  });
+  if(any)document.getElementById("l-none").hidden=true;
+  if(LINKS.privacy){var a=document.getElementById("l-priv");a.href=LINKS.privacy;a.hidden=false;}
+})();
+
+/* ---- playable stacking demo ---- */
+(function(){
+  var cv=document.getElementById("cv"),c=cv.getContext("2d"),dev=document.getElementById("device"),
+      hud=document.getElementById("hud"),msg=document.getElementById("msg"),bestEl=document.getElementById("best");
+  var W=300,H=480,BH=24,S=2;                       // logical size, block height, pixel scale
+  var COLORS=["#FF5FA2","#FFD23F","#7FE3D4","#8B5CF6","#FF9B5E","#5CC8FF","#F472B6","#A3E635"];
+  var SKY=[[110,195,244],[181,227,248],[255,178,107],[224,82,143],[58,31,110],[11,10,36]];
+  var best=0; try{best=+localStorage.getItem("pea-best")||0;}catch(e){}
+  var stack,mover,debris,score,state,cam,flash,stars=[];
+  for(var i=0;i<40;i++)stars.push([Math.random()*W,Math.random()*H,Math.random()*1.4+.4]);
+
+  function showBest(){ if(best>0)bestEl.textContent="Your best on this page: "+best+". The real game goes much higher."; }
+  function reset(){
+    stack=[{x:70,w:160,col:COLORS[0]}];debris=[];score=0;cam=0;flash=0;
+    spawn();hud.textContent="0";
+  }
+  function spawn(){
+    var top=stack[stack.length-1],dir=stack.length%2?1:-1;
+    mover={x:dir>0?-top.w:W,w:top.w,dir:dir,speed:1.6+Math.min(score,40)*.07,col:COLORS[stack.length%COLORS.length]};
+  }
+  function drop(){
+    if(state==="over"){state="play";reset();msg.hidden=true;return;}
+    if(state==="idle"){state="play";msg.hidden=true;}
+    var top=stack[stack.length-1],dx=mover.x-top.x;
+    if(Math.abs(dx)<5){mover.x=top.x;dx=0;flash=1;}
+    var x0=Math.max(mover.x,top.x),x1=Math.min(mover.x+mover.w,top.x+top.w),ov=x1-x0;
+    var y=stack.length*BH;
+    if(ov<=0){debris.push({x:mover.x,w:mover.w,y:y,vy:0,col:mover.col});return over();}
+    if(dx!==0)debris.push({x:dx>0?x1:mover.x,w:mover.w-ov,y:y,vy:0,col:mover.col});
+    stack.push({x:x0,w:ov,col:mover.col});score++;hud.textContent=score;spawn();
+  }
+  function over(){
+    state="over";mover=null;
+    if(score>best){best=score;try{localStorage.setItem("pea-best",best);}catch(e){}}
+    showBest();
+    msg.innerHTML="<strong>You stacked "+score+"</strong>Tap to try again.";msg.hidden=false;
+  }
+  function sky(t){                                  // t 0..1 through the sky colours
+    var f=Math.min(t,.999)*(SKY.length-1),i=Math.floor(f),k=f-i,a=SKY[i],b=SKY[i+1];
+    return "rgb("+a.map(function(v,j){return Math.round(v+(b[j]-v)*k);}).join(",")+")";
+  }
+  function block(b,y){
+    var py=H-60-y+cam;
+    c.fillStyle=b.col;c.fillRect(b.x,py-BH,b.w,BH);
+    c.fillStyle="rgba(255,255,255,.28)";c.fillRect(b.x,py-BH,b.w,5);
+    c.fillStyle="rgba(28,20,64,.22)";c.fillRect(b.x,py-5,b.w,5);
+  }
+  function frame(){
+    var h=stack.length,t=h/45;
+    var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,sky(t+.12));g.addColorStop(1,sky(t));
+    c.setTransform(S,0,0,S,0,0);c.fillStyle=g;c.fillRect(0,0,W,H);
+    if(t>.5){c.fillStyle="rgba(255,255,255,"+Math.min(1,(t-.5)*2.5)+")";stars.forEach(function(s){c.fillRect(s[0],s[1],s[2],s[2]);});}
+    var want=Math.max(0,(h+1)*BH-(H-60)*.55);cam+=(want-cam)*.12;
+    c.fillStyle="rgba(28,20,64,.35)";c.fillRect(0,H-60+cam,W,200);
+    for(var i=Math.max(0,h-22);i<h;i++)block(stack[i],i*BH);
+    if(mover){
+      mover.x+=mover.dir*mover.speed;
+      if(mover.x>W-mover.w*.4)mover.dir=-1; else if(mover.x<-mover.w*.6)mover.dir=1;
+      block(mover,h*BH);
+    }
+    debris=debris.filter(function(d){d.vy+=.5;d.y-=d.vy;block(d,d.y);return d.y>-200+cam-H;});
+    if(flash>0){c.fillStyle="rgba(255,255,255,"+flash*.45+")";c.fillRect(0,0,W,H);flash-=.08;}
+    requestAnimationFrame(frame);
+  }
+  dev.addEventListener("pointerdown",function(e){e.preventDefault();dev.focus({preventScroll:true});drop();});
+  dev.addEventListener("keydown",function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();drop();}});
+  state="idle";reset();showBest();frame();
+})();
+</script>
+</body>
+</html>
